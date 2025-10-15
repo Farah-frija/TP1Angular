@@ -1,0 +1,70 @@
+<div class="ttc-calculator">
+  <h1>🧮 Calculateur TTC</h1>
+  
+  <div class="calculator-card">
+    <!-- Section des inputs -->
+    <div class="input-section">
+      <div class="input-group">
+        <label for="price">Prix unitaire HT (€) :</label>
+        <input 
+          [value]="price()"
+          id="price"
+          type="number" 
+          #input
+          (keyup)="set_price(+input.value)"
+          step="0.01"
+          class="input-field">
+      </div>
+
+      <div class="input-group">
+        <label for="quantity">Quantité :</label>
+        <input 
+        [value]="quantity()"
+          id="quantity"
+          type="number" 
+          #input2
+          (keyup)="set_quantity(+input2.value)"
+          class="input-field">
+      </div>
+
+      <div class="input-group">
+        <label for="tva">TVA (%) :</label>
+        <input 
+        [value]="tva()"
+          id="tva"
+          type="number"
+          #input3 
+         (keyup)="set_tva(+input3.value)"
+          max="100"
+          class="input-field">
+      </div>
+    </div>
+
+    <!-- Section des résultats -->
+    <div class="results-section">
+      <h3>📊 Détail du calcul</h3>
+      
+      <div class="result-item" *ngIf="disc_calc() > 0">
+        <span class="label">Remise appliquée :</span>
+        <span class="value discount">{{ disc_calc() * 100 }}%</span>
+      </div>
+
+      <div class="result-item">
+        <span class="label">Prix unitaire TTC :</span>
+        <span class="value">{{ ttc_calc() }} €</span>
+      </div>
+
+      <div class="result-item total final">
+        <span class="label">💰 TOTAL TTC :</span>
+        <span class="value">{{ total_calc()  }} €</span>
+      </div>
+       <div class="result-item total final">
+        <span class="label">💰 Discount  :</span>
+        <span class="value">{{ disc_calc()  }} €</span>
+      </div>
+    </div>
+
+    <!-- Section information remise -->
+  
+  </div>
+</div>
