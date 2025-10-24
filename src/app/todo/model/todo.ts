@@ -1,3 +1,9 @@
-export class Todo {
-  constructor(public name = '', public content = '') {}
+// src/app/model/todo.ts
+export type TodoStatus = 'waiting' | 'in progress' | 'done';
+
+export interface Todo {
+  id: number;
+  name: string;
+  content: string;
+  status: TodoStatus;
 }

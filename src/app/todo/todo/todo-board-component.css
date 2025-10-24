@@ -1,0 +1,8 @@
+/* src/app/todo/todo-board.component.css */
+.board-root { padding: 16px; font-family: Arial, sans-serif; }
+.add-area { margin-bottom: 12px; display:flex; gap:8px; }
+.add-area input { padding:6px; }
+.columns { display:flex; gap:12px; align-items:flex-start; }
+.column { flex:1; background:#f6f9fb; padding:10px; border-radius:8px; min-height:160px; }
+.column h3 { margin-top:0; }
+.empty { color: #666; font-style: italic; }

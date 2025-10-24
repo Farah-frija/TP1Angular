@@ -1,29 +1,35 @@
+// src/app/todo/todo.component.ts
 import { Component } from '@angular/core';
-import { Todo } from '../model/todo';
-import { TodoService } from '../service/todo.service';
-
 import { FormsModule } from '@angular/forms';
+import { TodoService } from '../service/todo.service';
+import { CommonModule } from '@angular/common'; 
 
 @Component({
-    selector: 'app-todo',
-    templateUrl: './todo.component.html',
-    styleUrls: ['./todo.component.css'],
-    providers: [TodoService],
-    standalone: true,
-    imports: [FormsModule],
+  selector: 'app-todo',
+  standalone: true,
+  imports: [CommonModule, FormsModule], 
+  templateUrl: './todo.component.html',
+  styleUrls: ['./todo.component.css']
 })
 export class TodoComponent {
-  todos: Todo[] = [];
-  todo = new Todo();
-  constructor(private todoService: TodoService) {
-    this.todos = this.todoService.getTodos();
-  }
+  newName = '';
+  newContent = '';
+
+  constructor(public todoService: TodoService) {}
+
   addTodo() {
-    this.todoService.addTodo(this.todo);
-    this.todo = new Todo();
+    if (!this.newName.trim()) return;
+    this.todoService.add(this.newName.trim(), this.newContent.trim());
+    this.newName = '';
+    this.newContent = '';
   }
 
-  deleteTodo(todo: Todo) {
-    this.todoService.deleteTodo(todo);
+  // helper for template
+  setStatus(id: number, status: 'waiting'|'in progress'|'done') {
+    this.todoService.setStatus(id, status);
+  }
+
+  remove(id: number) {
+    this.todoService.remove(id);
   }
 }

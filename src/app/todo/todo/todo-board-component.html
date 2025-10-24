@@ -1,0 +1,29 @@
+<!-- src/app/todo/todo-board.component.html -->
+<div class="board-root">
+  <div class="add-area">
+    <input placeholder="name" [(ngModel)]="newName" />
+    <input placeholder="content" [(ngModel)]="newContent" />
+    <button (click)="addTodo()">Add</button>
+    <button (click)="logAll()">Log</button>
+  </div>
+
+  <div class="columns">
+    <div class="column">
+      <h3>Waiting</h3>
+      <div *ngIf="todoService.waiting().length === 0" class="empty">Aucun todo</div>
+      <app-todo-item *ngFor="let t of todoService.waiting(); trackBy: trackById" [todo]="t"></app-todo-item>
+    </div>
+
+    <div class="column">
+      <h3>In Progress</h3>
+      <div *ngIf="todoService.inProgress().length === 0" class="empty">Aucun todo</div>
+      <app-todo-item *ngFor="let t of todoService.inProgress(); trackBy: trackById" [todo]="t"></app-todo-item>
+    </div>
+
+    <div class="column">
+      <h3>Done</h3>
+      <div *ngIf="todoService.done().length === 0" class="empty">Aucun todo</div>
+      <app-todo-item *ngFor="let t of todoService.done(); trackBy: trackById" [todo]="t"></app-todo-item>
+    </div>
+  </div>
+</div>

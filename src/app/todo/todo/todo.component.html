@@ -1,18 +1,55 @@
-<div class="row">
-  <div class="col">
-    <ol class="list-group">
-      @for (todo of todos; track todo) {
-        <li class="list-group-item">
-          {{todo.name}} : {{todo.content}}
-          <i (click)="deleteTodo(todo)" class="fa fa-trash" aria-hidden="true"></i>
-        </li>
-      }
-    </ol>
+<div class="todo-page">
+  <!-- zone d'ajout -->
+  <div class="add-section">
+    <h2>Ajouter une tâche</h2>
+    <input type="text" placeholder="Nom" [(ngModel)]="newName" />
+    <input type="text" placeholder="Contenu" [(ngModel)]="newContent" />
+    <button (click)="addTodo()">Ajouter</button>
   </div>
-  <div class="col">
-    name: <input [(ngModel)]="todo.name" type="text" class="form-control">
-    content: <input [(ngModel)]="todo.content" type="text" class="form-control">
-    <button (click)="addTodo()" [disabled]="!todo.name.trim() || !todo.content.trim()"
-    class="btn btn-primary m-2">add</button>
+
+  <!-- affichage des 3 colonnes -->
+  <div class="columns">
+    <!-- WAITING -->
+    <div class="column waiting">
+      <h3>En attente</h3>
+      <div *ngIf="todoService.waiting().length === 0" class="empty">Aucune tâche</div>
+      <div class="todo-card" *ngFor="let t of todoService.waiting()">
+        <strong>{{ t.name }}</strong>
+        <p>{{ t.content }}</p>
+        <div class="actions">
+          <button (click)="setStatus(t.id, 'in progress')">Démarrer</button>
+          <button class="delete" (click)="remove(t.id)">🗑️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- IN PROGRESS -->
+    <div class="column in-progress">
+      <h3>En cours</h3>
+      <div *ngIf="todoService.inProgress().length === 0" class="empty">Aucune tâche</div>
+      <div class="todo-card" *ngFor="let t of todoService.inProgress()">
+        <strong>{{ t.name }}</strong>
+        <p>{{ t.content }}</p>
+        <div class="actions">
+          <button (click)="setStatus(t.id, 'done')">Terminer</button>
+          <button (click)="setStatus(t.id, 'waiting')">↩ Revenir</button>
+          <button class="delete" (click)="remove(t.id)">🗑️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DONE -->
+    <div class="column done">
+      <h3>Terminées</h3>
+      <div *ngIf="todoService.done().length === 0" class="empty">Aucune tâche</div>
+      <div class="todo-card" *ngFor="let t of todoService.done()">
+        <strong>{{ t.name }}</strong>
+        <p>{{ t.content }}</p>
+        <div class="actions">
+          <button (click)="setStatus(t.id, 'waiting')">↩ Reprendre</button>
+          <button class="delete" (click)="remove(t.id)">🗑️</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

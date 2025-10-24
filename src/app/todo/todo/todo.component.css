@@ -1,0 +1,79 @@
+.todo-page {
+  padding: 16px;
+  font-family: Arial, sans-serif;
+}
+
+/* zone d'ajout */
+.add-section {
+  margin-bottom: 20px;
+}
+.add-section input {
+  margin-right: 8px;
+  padding: 6px;
+}
+.add-section button {
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* colonnes */
+.columns {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.column {
+  flex: 1;
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 200px;
+  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+}
+.column h3 {
+  margin-top: 0;
+}
+
+/* cartes */
+.todo-card {
+  background: white;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.todo-card strong {
+  display: block;
+  font-size: 1.1em;
+  margin-bottom: 4px;
+}
+.todo-card p {
+  margin: 0 0 6px 0;
+  color: #444;
+}
+
+/* boutons d'action */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions button {
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.actions button.delete {
+  background-color: #f8d7da;
+  color: #a00;
+}
+.actions button:not(.delete) {
+  background-color: #d0ebff;
+  color: #004085;
+}
+.empty {
+  color: #777;
+  font-style: italic;
+  text-align: center;
+  margin-top: 10px;
+}
